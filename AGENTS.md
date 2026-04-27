@@ -12,3 +12,8 @@
 ## 约束
 
 禁止将 `HUBBLE_ADMIN_KEY` 写入仓库或对话全文。
+
+## 校验
+
+- PR 前：`bash scripts/check-skills.sh`
+- 可选联机：`bash scripts/smoke-api.sh`（需环境变量）

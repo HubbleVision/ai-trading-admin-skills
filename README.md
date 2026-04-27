@@ -53,3 +53,19 @@ export HUBBLE_ADMIN_KEY="..."
 ```
 
 版本见 [VERSION](VERSION)。
+
+## 自动化测试
+
+| 方式 | 说明 |
+|------|------|
+| **结构校验（默认）** | `bash scripts/check-skills.sh` — 检查 `cc/`、`openclaw/`、`docs/ops-api.md`、`VERSION`，以及两条 SKILL 的 `name`、关键 API 路径；**不需要密钥**。 |
+| **CI** | Push / PR 至 `main` 时运行上述脚本（`.github/workflows/check.yml`）。 |
+| **API 冒烟（可选）** | 配置好 `RESEARCH_LEDGER_BASE_URL` 与 `HUBBLE_ADMIN_KEY` 后执行 `bash scripts/smoke-api.sh`；或对 GitHub 仓库设置同名 **Secrets**，在 Actions 里 **手动运行** `check` workflow（`workflow_dispatch`）触发联机冒烟。 |
+
+本地：
+
+```bash
+bash scripts/check-skills.sh
+# 可选（勿把 key 写进仓库）：
+# RESEARCH_LEDGER_BASE_URL=... HUBBLE_ADMIN_KEY=... bash scripts/smoke-api.sh
+```

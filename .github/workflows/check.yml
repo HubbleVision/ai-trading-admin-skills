@@ -1,0 +1,27 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # 手动跑 API 冒烟（需在仓库配置 Secrets）
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skill layout & docs consistency
+        run: bash scripts/check-skills.sh
+
+  smoke-api:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live API smoke
+        env:
+          RESEARCH_LEDGER_BASE_URL: ${{ secrets.RESEARCH_LEDGER_BASE_URL }}
+          HUBBLE_ADMIN_KEY: ${{ secrets.HUBBLE_ADMIN_KEY }}
+        run: bash scripts/smoke-api.sh
